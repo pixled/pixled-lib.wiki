@@ -38,7 +38,7 @@ auto anim = color::hsb(
 		1., 1.
 		);
 ```
-![Rainbow Introduction Example](examples/complex/moving_rainbow.gif)
+![Rainbow Introduction Example](examples/intro/moving_rainbow.gif)
 
 The following tutorial will introduce function objects provided by `Pixled` and
 example usages.
@@ -165,7 +165,7 @@ auto anim = pixled::color::hsb(
 		);
 ```
 
-![Rainbow Example 1](examples/animation/basic_rainbow_1.gif)
+![Rainbow Example 1](examples/rainbow/rainbow_1.gif)
 
 Defining a `Rainbow` as a **hue** (and not as a full `Color`) allows to easily
 customize the **saturation** and **brightness** values of the `Rainbow`:
@@ -180,7 +180,7 @@ auto anim = pixled::color::hsb(
 		);
 ```
 
-![Rainbow Example 2](examples/animation/basic_rainbow_2.gif)
+![Rainbow Example 2](examples/rainbow/rainbow_2.gif)
 
 Moreover, **brightness** and **saturation** values can themselves be functions,
 as we'll see in the next example...
