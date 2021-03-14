@@ -193,6 +193,8 @@ actually be directly generated using a `SinT`, since it is just a `SinT`
 amplified with a factor `360.f`. We'll see how to build this later. For now,
 here are some simple `SinT` example usages.
 
+- `float pixled::animation::SinT(-> Time period)`
+
 ### Example
 
 Makes **saturation** to oscillate between `0` and `1` with a period of `25`
