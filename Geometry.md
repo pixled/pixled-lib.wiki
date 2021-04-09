@@ -5,7 +5,18 @@ with spatial coordinates. They are notably used to define functions that return
 `points` and `lines`, that are themselves used for various purpose, such as
 specifying the origin of a `RainbowWave` or `RadialRainbowWave`.
 
-## X / Y
+# Table of Contents
+
+- [X Y](#x-y)
+- [Point](#point)
+- [Angle](#angle)
+- [Line](#line)
+  - [XLine](#xline)
+  - [YLine](#yline)
+  - [AlphaLine](#alphaline)
+  
+
+## X Y
 Functions that returns the current X / Y coordinates are defined as follow:
 - `float pixled::geometry::X()`
 - `float pixled::geometry::Y()`
