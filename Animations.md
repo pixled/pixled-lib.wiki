@@ -5,7 +5,7 @@ allows to easily build complex and generic animations from only a few base
 functions.
 
 The main idea is that an `Animation` in `Pixled` is simply defined as a
-function that returns a `Color` when called with spatial coordinates and the
+function that returns a `color` when called with spatial coordinates and the
 current time as parameters.
 
 This allows quite an efficient resource usage: indeed, a **single**
@@ -19,24 +19,26 @@ that are themselves functions, what allows to easily build complex animation
 scripts.
 
 ```cpp
+using namespace pixled;
+
 // HSB color based Animation
-auto anim = color::hsb(
-		// Radial Rainbow hue
-		RadialRainbowWave(
-			// Spatial period
-			32, 
-			// Origin Point
-			Point(
-				// X = wave around x=8, amplitude 4, 25 frame period
-				Wave<Coordinate>(25, 8, 4),
-				// Y = 8
-				8),
-			// Rainbow time period
-			50
-			),
-		// Saturation, Brightness
-		1., 1.
-		);
+auto anim = hsb(
+	// Radial Rainbow hue
+	RadialRainbowWave(
+		// Spatial period
+		32, 
+		// Origin Point
+		Point(
+			// X = wave around x=8, amplitude 4, 25 frame period
+			Wave<coordinate>(25, 8, 4),
+			// Y = 8
+			8),
+		// Rainbow time period
+		50
+		),
+	// Saturation, Brightness
+	1., 1.
+);
 ```
 ![Rainbow Introduction Example](examples/intro/moving_rainbow.gif)
 
@@ -56,6 +58,7 @@ the led layout (see [Mapping](Mapping) for more information).
 - [animation](#animation)
   - [Rainbow](#rainbow)
   - [SinT](#sint)
+  - [Rainbow Wave](#rainbow-wave)
 
 # Notations
 
@@ -97,10 +100,10 @@ syntax simplification.
 
 # Time parameter
 
-Many animations depends on a `Time` parameter. Currently, `Times` in `Pixled`
+Many animations depends on a `time` parameter. Currently, `times` in `Pixled`
 are defined in number of frames, so the actual time actually depends on the
 `fps` value used when `Animations` are generated. This is not always
-convenient, and is very likely to evolve in next releases, so that `Times` can
+convenient, and is very likely to evolve in next releases, so that `times` can
 be specified in absolute values (as `s` or `ms` for example).
 
 # Color
@@ -108,28 +111,30 @@ This section presents features defined in the `pixled::color` namespace.
 
 ## Basic Color Usage
 
-Since `Animations` are functions that returns `Colors`, the simplest animation
-that can possibly be defined is a static `Color`. `Colors` in Pixled can
+Since `Animations` are functions that returns `colors`, the simplest animation
+that can possibly be defined is a static `color`. `colors` in Pixled can
 currently be defined in three way:
 
-- `pixled::Color pixled::color::rgb(->uint8 r, ->uint8 g, ->uint8 b)`
-- `pixled::Color pixled::color::hsb(->float h, ->float s, ->float b)`
-- predefined colors in namespace `pixled::color` (e.g.: `pixled::color::RED`)
+- `pixled::color pixled::chroma::rgb(->uint8 r, ->uint8 g, ->uint8 b)`
+- `pixled::color pixled::chroma::hsb(->float h, ->float s, ->float b)`
+- predefined colors in namespace `pixled::chroma` (e.g.: `pixled::chroma::RED`)
 
 HSB values are given with `h` in `[0, 360]`, `s` in `[0, 1]` and `b` in `[0, 1]`.
 
 ### Example
 
-For a more visual aspect, the example uses `pixled::animation::Sequence`, that
+For a more visual aspect, the example uses `Sequence`, that
 will be explained later. For now, just consider that it sequentially displays
 the three animations, for a duration of 10 frames each.
 
 ```cpp
-auto anim = pixled::animation::Sequence({
-		{pixled::color::rgb(200, 10, 10), 10},
-		{pixled::color::hsb(250, .5, 1.), 10},
-		{pixled::color::PINK, 10},
-		});
+using namespace pixled;
+
+auto anim = Sequence({
+	{rgb(200, 10, 10), 10},
+	{hsb(250, .5, 1.), 10},
+	{PINK, 10},
+});
 ```
 
 ![Color example](examples/color/color.gif)
@@ -143,7 +148,7 @@ This section presents features defined in the `pixled::animation` namespace.
 
 ## Rainbow :rainbow:
 
-The previous examples defines `Colors` using colors using constant values.
+The previous examples defines `colors` using colors using constant values.
 However the power of `Pixled` is that each color component, `r`, `g`, `b`, `h`,
 `s` or `b` can themselves be (potentially complex!) functions.
 
@@ -151,33 +156,37 @@ One of the simplest animation component available in `Pixled` is
 `pixled::animation::Rainbow`. Its purpose is to generate a **hue** that varies
 from `0` to `360` using a sinus wave with a given `period`.
 
-- `float pixled::animation::Rainbow(-> Time period)`
+- `float pixled::animation::Rainbow(-> time period)`
 
 ### Example
 ```cpp
-auto anim = pixled::color::hsb(
-		// Rainbow hue
-		pixled::animation::Rainbow(50),
-		// Saturation
-		1.,
-		// Brightness
-		1.
-		);
+using namespace pixled;
+
+auto anim = hsb(
+	// Rainbow hue
+	Rainbow(50),
+	// Saturation
+	1.,
+	// Brightness
+	1.
+);
 ```
 
 ![Rainbow Example 1](examples/rainbow/rainbow_1.gif)
 
-Defining a `Rainbow` as a **hue** (and not as a full `Color`) allows to easily
+Defining a `Rainbow` as a **hue** (and not as a full `color`) allows to easily
 customize the **saturation** and **brightness** values of the `Rainbow`:
 ```cpp
-auto anim = pixled::color::hsb(
-		// Rainbow hue
-		pixled::animation::Rainbow(50),
-		// Saturation
-		.8,
-		// Brightness
-		.5
-		);
+using namespace pixled;
+
+auto anim = hsb(
+	// Rainbow hue
+	Rainbow(50),
+	// Saturation
+	.8,
+	// Brightness
+	.5
+);
 ```
 
 ![Rainbow Example 2](examples/rainbow/rainbow_2.gif)
@@ -193,14 +202,16 @@ actually be directly generated using a `SinT`, since it is just a `SinT`
 amplified with a factor `360.f`. We'll see how to build this later. For now,
 here are some simple `SinT` example usages.
 
-- `float pixled::animation::SinT(-> Time period)`
+- `float pixled::animation::SinT(-> time period)`
 
 ### Example
 
 Makes **saturation** to oscillate between `0` and `1` with a period of `25`
 frames:
 ```cpp
-auto anim = pixled::color::hsb(100, pixled::animation::SinT(25), 1.);
+using namespace pixled;
+
+auto anim = hsb(100, SinT(25), 1.);
 ```
 
 ![SinT Example](examples/sin_t/sin_t.gif)
@@ -210,14 +221,62 @@ things, for example to make the **brightness** of a `Rainbow` to oscillate
 between `0` and `1` with a period of `25`:
 
 ```cpp
-auto anim = pixled::color::hsb(
-		// Rainbow hue (period of 50 frames)
-		pixled::animation::Rainbow(50),
-		// Saturation
-		1.,
-		// Sin brightness (period of 25 frames)
-		pixled::animation::SinT(25)
-		);
+using namespace pixled;
+
+auto anim = hsb(
+	// Rainbow hue (period of 50 frames)
+	Rainbow(50),
+	// Saturation
+	1.,
+	// Sin brightness (period of 25 frames)
+	SinT(25)
+);
 ```
 
 ![Rainbow SinT](examples/sin_t/rainbow_sin_t.gif)
+
+## Rainbow Wave
+
+Functions presented until there are only `time` dependent. It is obviously
+possible to build animation that also depends on space. In order to do so, it
+is notably required to work with `point` and `line` functions, that are
+described in the [Geometry](Geometry) page: don't hesitate to have a look to
+understand possible ways to define `points` and `lines`, and how such
+mechanisms can be used to build amazingly dynamic animations!
+
+Here we will focus on the `RainbowWave` function, that returns a **hue** that
+can be used in a `pixled::color::hsb` function, as with a regular
+[Rainbow](#rainbow).
+
+- `float RainbowWave(->float spatial_period, ->line origin_line ->time time_period)`
+  - `spatial_period`: Length of the spatial pattern where hue varies from `0`
+	to `360`
+  - `origin_line`: line from which the rainbow is emitted 
+  - `time_period`: Defines the speed of the rainbow. The smaller the
+	`time_period` is, more fast in the wave.
+
+### Example
+```cpp
+using namespace pixled;
+
+auto anim = hsb(
+	RainbowWave(64, XLine(8), 20),
+	1., 1.
+	);
+```
+![Rainbow Wave X Example](examples/rainbow/rainbow_wave_x.gif)
+
+```cpp
+using namespace pixled;
+
+auto anim = hsb(
+	RainbowWave(64, YLine(0), 20),
+	1., 1.
+);
+```
+
+![Rainbow Wave Y Example](examples/rainbow/rainbow_wave_y.gif)
+
+As usual, never forget that **brightness** and **hue** can themselves be
+functions... And so does the `line` parameters! See the [Geometry](Geometry)
+page for insane examples.
