@@ -259,24 +259,30 @@ can be used in a `pixled::color::hsb` function, as with a regular
 ```cpp
 using namespace pixled;
 
-auto anim = hsb(
-	RainbowWave(64, XLine(8), 20),
-	1., 1.
+hsb rainbow_wave_x() {
+	return hsb(
+		RainbowWave(64, XLine(8), 20),
+		1., 1.
 	);
+}
 ```
 ![Rainbow Wave X Example](examples/rainbow/rainbow_wave_x.gif)
 
 ```cpp
 using namespace pixled;
 
-auto anim = hsb(
-	RainbowWave(64, YLine(0), 20),
-	1., 1.
-);
+hsb rainbow_wave_y() {
+	return hsb(
+		RainbowWave(64, YLine(0), 20),
+		1., 1.
+	);
+}
 ```
 
 ![Rainbow Wave Y Example](examples/rainbow/rainbow_wave_y.gif)
 
 As usual, never forget that **brightness** and **hue** can themselves be
 functions... And so does the `line` parameters! See the [Geometry](Geometry)
-page for insane examples.
+page for more information.
+
+![Rotating Rainbow Wave](examples/rainbow/rotating_rainbow.gif)
